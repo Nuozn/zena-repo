@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Rename domain in-place: nuozena.github.io -> nuozen.github.io, rebuild indices."""
+"""Rewrite source domain in-place and rebuild indices.
+
+Usage (env overridable):
+  OLD_DOMAIN=nuozen.github.io NEW_DOMAIN=nuozn.github.io python3 rename_domain.py
+"""
 import os, gzip, bz2, lzma, hashlib, email.utils
 
-OLD = b'nuozena.github.io'
-NEW = b'nuozen.github.io'
+OLD = os.environ.get('OLD_DOMAIN', 'nuozen.github.io').encode()
+NEW = os.environ.get('NEW_DOMAIN', 'nuozn.github.io').encode()
+
 TEXT_EXT = {'.json', '.html', '.htm', '.md', '.txt', '.css', '.js', '.xml'}
 SPECIAL = {'Packages', 'Release', 'index.html', 'sileo-featured.json'}
 
