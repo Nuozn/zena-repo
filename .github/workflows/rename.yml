@@ -6,6 +6,9 @@ permissions:
 jobs:
   rewrite:
     runs-on: ubuntu-latest
+    env:
+      OLD_DOMAIN: nuozen.github.io
+      NEW_DOMAIN: nuozn.github.io
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -15,8 +18,8 @@ jobs:
         run: python3 .github/scripts/rename_domain.py
       - name: Commit and push
         run: |
-          git config user.name "Nuozen"
-          git config user.email "360977384+Nuozen@users.noreply.github.com"
+          git config user.name "Nuozn"
+          git config user.email "360977384+Nuozn@users.noreply.github.com"
           git add -A
-          git commit -m "rename: switch source domain to https://nuozen.github.io/" || echo "nothing to commit"
+          git commit -m "rename: switch source domain to https://nuozn.github.io/" || echo "nothing to commit"
           git push
