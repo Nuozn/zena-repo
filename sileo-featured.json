@@ -4,13 +4,13 @@
   "itemCornerRadius": 10,
   "banners": [
     {
-      "url": "https://nuozen.github.io/zena-repo/banner-zena.jpg?v=7e43bc6f",
+      "url": "https://nuozn.github.io/zena-repo/banner-zena.jpg?v=7e43bc6f",
       "title": "",
       "package": "com.novenazha.zena",
       "hideShadow": false
     },
     {
-      "url": "https://nuozen.github.io/zena-repo/banner-zena2.jpg?v=52630bd7",
+      "url": "https://nuozn.github.io/zena-repo/banner-zena2.jpg?v=52630bd7",
       "title": "",
       "hideShadow": false
     }
