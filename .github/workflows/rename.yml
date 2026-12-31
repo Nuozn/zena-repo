@@ -1,0 +1,20 @@
+name: rename-domain
+on:
+  workflow_dispatch:
+jobs:
+  rewrite:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Rewrite domain and rebuild indices
+        run: python3 .github/scripts/rename_domain.py
+      - name: Commit and push
+        run: |
+          git config user.name "Nuozen"
+          git config user.email "360977384+Nuozen@users.noreply.github.com"
+          git add -A
+          git commit -m "rename: switch source domain to https://nuozen.github.io/" || echo "nothing to commit"
+          git push
