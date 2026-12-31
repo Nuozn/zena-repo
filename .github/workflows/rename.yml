@@ -1,6 +1,8 @@
 name: rename-domain
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   rewrite:
     runs-on: ubuntu-latest
