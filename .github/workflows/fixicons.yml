@@ -1,0 +1,22 @@
+name: fix-deb-icons
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Rewrite legacy domains inside deb control files and rebuild indices
+        run: python3 .github/scripts/fix_deb_icons.py
+      - name: Commit and push
+        run: |
+          git config user.name "Nuozn"
+          git config user.email "360977384+Nuozn@users.noreply.github.com"
+          git add -A
+          git commit -m "fix: rewrite legacy domains inside deb control files" || echo "nothing to commit"
+          git push
