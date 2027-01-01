@@ -21914,10 +21914,10 @@ Icon: https://nuozn.github.io/zena-repo/nzn-icon.png
 Depiction: https://nuozn.github.io/zena-repo/depictions/com.novenazha.nzn.html?v=5.2.0.c72fc13a
 SileoDepiction: https://nuozn.github.io/zena-repo/depictions/com.novenazha.nzn.json?v=5.2.0.d5f6f6bb
 Filename: debs/com.novenazha.nzn_5.2.0_iphoneos-arm64.deb
-Size: 14778864
-MD5sum: c1250e08325ee6df7d01f50e0446392e
-SHA1: c7473f123687c107c31a44e626742e0ce92f92f0
-SHA256: e761d3f8b624ed194b96a905b530c2102b0a7534052e8c941b228edadbf02f7d
+Size: 14784532
+MD5sum: 49139a803a77ac2a92815708985d3530
+SHA1: 7b0f931825f50a3d3332b4ade3886ebd278f49a7
+SHA256: 6c026274af83c182e9a914e1d5fc9ac2c078e0a18e9e005e09afd290d58dd73a
 
 Package: com.novenazha.oakstheawesome.solo
 Name: solo-卡诺中文版

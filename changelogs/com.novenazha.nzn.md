@@ -1,3 +1,20 @@
+### 5.2.0（PinAnim 中文直写面板版）
+
+- 密码弹跳动画（PinAnim）中文面板改为直写系统侧完整 8 键偏好 `/var/mobile/Library/Preferences/net.sourceloc.pinanim.prefs.plist`，与 PinAnim.dylib 读取路径一致；总开关合并在「泽娜整合」主面板，不新增独立设置入口，也不再内嵌重复总开关
+- 读写偏好时自动补齐 8 键默认值，清理偏好后不会再写出单键残文件触发 SpringBoard 崩溃
+- 面板全中文分组（动画效果 / 强弱（动画幅度） / 速度 / 过渡效果 / 触感反馈（震动）），强弱与速度均为可见滑块；收紧段间留白、去掉段尾空行与底部「源码」链接
+- 已装用户直接覆盖更新，注销桌面后生效
+
+#### 抽取记录
+
+- 基线：源上现网 `debs/com.novenazha.nzn_5.2.0_iphoneos-arm64.deb`（14,778,864 字节，MD5 `c1250e08325ee6df7d01f50e0446392e`），归档 `data.tar.xz`
+- 上架包：14,784,532 字节，MD5 `49139a803a77ac2a92815708985d3530`，SHA256 `6c026274af83c182e9a914e1d5fc9ac2c078e0a18e9e005e09afd290d58dd73a`；归档同为 `data.tar.xz`；`control` 与线上完全一致（MD5 `b5ab83350fb25f4a6897c89c0f39b3d5`）
+- 逐文件比对共 1290 个文件，仅抽取替换以下 3 个文件，其余 1287 个文件字节不变：
+  1. `var/jb/Library/PreferenceBundles/PinAnimPrefs.bundle/PinAnimPrefs` —— 已签名中文 OC 面板，直写系统侧 8 键 plist 并发送 `net.sourceloc.pinanim.prefs/Update`
+  2. `var/jb/Library/PreferenceBundles/PinAnimPrefs.bundle/Root.plist` —— 中文分组、强弱/速度滑块、紧凑段距、去底部源码链接
+  3. `var/jb/Library/PreferenceBundles/NZNPrefs.bundle/NZNPrefs` —— 已签名整合主面板，PinAnim 外置开关同步直写系统侧 8 键 plist
+- 未改动：PinAnim.dylib、依赖/冲突声明、PreferenceLoader 入口、depictions 与其他插件文件
+
 ### 5.2.0（设置开关改名版）
 
 - 设置面板开关显示名调整：「锁屏美化」更名为「锁屏时钟位置」，「智能返回」更名为「智能手势返回」
