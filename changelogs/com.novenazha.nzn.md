@@ -1,3 +1,19 @@
+### 5.2.0（悬浮底栏点文件夹修复版）
+
+- 修复「退出 App 后快速点文件夹，文件夹弹一下自动关」：仅当悬浮底栏的「Dock 隐藏时机」选「切换器」或「都开启」时出现，选「App」或「无」一切正常
+- 根因在内置 FloatingDockXVI：这两个选项下，系统转场回调会触发插件在两个转场钩子里调用补显 Dock 的 `_presentFloatingDockIfDismissedAnimated:`，把刚退出的 App 场景当成「需要重新浮起 Dock」，顺手把刚点开的文件夹收起
+- 修复方式：只把转场钩子里满足条件就调用「补显 Dock」的那两条 `bl` 改成 `nop`（arm64e 切片 0x5c14、0x5e1c；arm64 切片 0x5d20、0x5f14，均为指令地址），转场钩子的其余逻辑与世界状态判断全部保留；Dock 隐藏时机选项、从切换器回桌面恢复 Dock 的行为不变
+- 独立悬浮底栏包已声明冲突，故直接修进整合包内置 dylib，不需要也不建议另装独立修复包
+- 本次仅替换 `FloatingDockXVI.dylib`，其余 1290 个文件全部保留（含 PinAnim 中文面板等此前改动）；已装用户直接覆盖更新，注销桌面后生效
+
+#### 补丁记录
+
+- 对比基线：上一版整合包 `debs/com.novenazha.nzn_5.2.0_iphoneos-arm64.deb`（14,784,532 字节，MD5 `49139a803a77ac2a92815708985d3530`）
+- 本版包体：14,781,124 字节，MD5 `66c2d1a5c02c4e9508bf027239ac1f8d`，SHA256 `99e30622665499c9c2871999b98842be5285088ba522936729de07e1ceb55d5e`；归档仍为 `data.tar.xz`，`control` 与线上完全一致（MD5 `b5ab83350fb25f4a6897c89c0f39b3d5`）
+- 逐文件比对 1290 个文件，仅 1 个文件变化：`var/jb/Library/MobileSubstrate/DynamicLibraries/FloatingDockXVI.dylib`（167,168 字节，改后重签 `ldid2 -S`）
+- 二进制改动（ARM64 `nop = 0xd503201f`，共 4 处指令）：arm64e 切片文件偏移 `0x1dc14`、`0x1de1c`；arm64 切片文件偏移 `0x9d20`、`0x9f14`，均为转场钩子里的 `bl` → `nop`（另 2 处为签名哈希/链接信息随重签更新）
+- 上一版抽取记录（PinAnim 中文直写面板 3 文件替换）继续有效，本次未回退
+
 ### 5.2.0（PinAnim 中文直写面板版）
 
 - 密码弹跳动画（PinAnim）中文面板改为直写系统侧完整 8 键偏好 `/var/mobile/Library/Preferences/net.sourceloc.pinanim.prefs.plist`，与 PinAnim.dylib 读取路径一致；总开关合并在「泽娜整合」主面板，不新增独立设置入口，也不再内嵌重复总开关

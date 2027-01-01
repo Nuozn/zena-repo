@@ -21911,13 +21911,13 @@ Replaces: com.novenazha.homegesture15, com.novenazha.facedownlockpocket, com.cus
 Provides: com.spark.snowboard (= 1.5.36)
 Description: 三十五合一：原生X手势（由内置系统优化开关控制）、智能朝下锁屏、锁屏自动低电量、隐藏静音弹窗、双击锁屏、自定义音效、清理后台按钮、资源库背景透明、Actra手势与事件自动化、通知管理、全局透明、应用数据、锁屏通知不亮屏、锁屏光栅壁纸、电池美化、旋转随心、SmartLight快捷手电、PicoBanner多彩横幅、CCLess控制中心多模块(32合一)、DownloadBar13下载进度、隐藏序列号、系统动画加速、改个应用、改状态栏、系统优化、智能返回、控制美化、多彩通知、声音定义、控制中心百分比、注销免密、悬浮底栏、更懂WiFi、静音图标(默认全开)、图标随意摆、密码动画、滚动特效、目录定义、清理垃圾、主题工坊、网络速度。一个泽娜整合入口，开关即时生效；Actra 入口读取其原有偏好。
 Icon: https://nuozn.github.io/zena-repo/nzn-icon.png
-Depiction: https://nuozn.github.io/zena-repo/depictions/com.novenazha.nzn.html?v=5.2.0.26ee3bef
-SileoDepiction: https://nuozn.github.io/zena-repo/depictions/com.novenazha.nzn.json?v=5.2.0.88d70017
+Depiction: https://nuozn.github.io/zena-repo/depictions/com.novenazha.nzn.5adc0d6a.html
+SileoDepiction: https://nuozn.github.io/zena-repo/depictions/com.novenazha.nzn.0ae31fc7.json
 Filename: debs/com.novenazha.nzn_5.2.0_iphoneos-arm64.deb
-Size: 14784532
-MD5sum: 49139a803a77ac2a92815708985d3530
-SHA1: 7b0f931825f50a3d3332b4ade3886ebd278f49a7
-SHA256: 6c026274af83c182e9a914e1d5fc9ac2c078e0a18e9e005e09afd290d58dd73a
+Size: 14781124
+MD5sum: 66c2d1a5c02c4e9508bf027239ac1f8d
+SHA1: 1345bf1b797e60ac7c17f27199a452c262fcb9f5
+SHA256: 99e30622665499c9c2871999b98842be5285088ba522936729de07e1ceb55d5e
 
 Package: com.novenazha.oakstheawesome.solo
 Name: solo-卡诺中文版
@@ -27557,4 +27557,3 @@ MD5sum: 0f9c362618bdf865aaa93491f375a5df
 SHA1: e0ddcab103170a139375dc3c38cf1438b575adba
 SHA256: 2899f1dfa43840a58113e8997fd8bc28517d8096953472c1bd370232fb5c888e
 Installed-Size: 456
-
